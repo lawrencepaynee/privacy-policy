@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RedTicker – Privacy Policy</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #0d0d0d;
+      color: #e0e0e0;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a0000 0%, #2d0000 50%, #1a0000 100%);
+      border-bottom: 1px solid rgba(220,38,38,0.25);
+      padding: 52px 24px 44px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(220,38,38,0.12) 0%, transparent 70%);
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .header-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px; height: 68px;
+      background: rgba(220,38,38,0.15);
+      border: 1px solid rgba(220,38,38,0.3);
+      border-radius: 16px;
+      margin-bottom: 18px;
+      position: relative; z-index: 1;
+    }
+
+    .header-icon svg { width: 36px; height: 36px; }
+
+    header h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+      position: relative; z-index: 1;
+    }
+
+    header h1 span { color: #ef4444; }
+
+    header p {
+      font-size: 1rem;
+      color: #888;
+      position: relative; z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(220,38,38,0.1);
+      border: 1px solid rgba(220,38,38,0.25);
+      border-radius: 20px;
+      padding: 5px 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ef4444;
+      margin-top: 16px;
+      position: relative; z-index: 1;
+    }
+
+    .badge svg { width: 13px; height: 13px; }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+
+    .card {
+      background: #141414;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: rgba(220,38,38,0.2); }
+    .card:last-child { margin-bottom: 0; }
+
+    h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f5f5f5;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px; height: 26px;
+      background: rgba(220,38,38,0.12);
+      border: 1px solid rgba(220,38,38,0.2);
+      color: #ef4444;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    p {
+      font-size: 0.93rem;
+      color: #9a9a9a;
+      margin-bottom: 10px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    ul li {
+      font-size: 0.9rem;
+      color: #9a9a9a;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    ul li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 9px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #ef4444;
+      opacity: 0.4;
+    }
+
+    .highlight-box {
+      background: rgba(34,197,94,0.06);
+      border: 1px solid rgba(34,197,94,0.18);
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: #4ade80;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .highlight-box svg {
+      width: 16px; height: 16px;
+      flex-shrink: 0; margin-top: 2px;
+    }
+
+    .danger-box {
+      background: rgba(220,38,38,0.06);
+      border: 1px solid rgba(220,38,38,0.18);
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: #ef4444;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .danger-box svg {
+      width: 16px; height: 16px;
+      flex-shrink: 0; margin-top: 2px;
+    }
+
+    .no-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: #9a9a9a;
+      padding: 3px 0;
+    }
+
+    .no-item svg {
+      width: 14px; height: 14px;
+      color: #ef4444;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .yes-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: #9a9a9a;
+      padding: 3px 0;
+    }
+
+    .yes-item svg {
+      width: 14px; height: 14px;
+      color: #22c55e;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .api-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .api-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 8px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .api-item code {
+      background: rgba(220,38,38,0.1);
+      color: #ef4444;
+      border-radius: 4px;
+      padding: 1px 8px;
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      font-size: 0.78em;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .api-item-desc {
+      font-size: 0.85rem;
+      color: #9a9a9a;
+    }
+
+    .perm-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+    }
+
+    .perm-table tr {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .perm-table tr:last-child { border-bottom: none; }
+
+    .perm-table td {
+      padding: 11px 8px;
+      font-size: 0.88rem;
+      vertical-align: top;
+    }
+
+    .perm-table td:first-child {
+      width: 160px;
+      font-weight: 600;
+      color: #ef4444;
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      font-size: 0.8rem;
+      padding-top: 13px;
+      white-space: nowrap;
+    }
+
+    .perm-table td:last-child { color: #9a9a9a; }
+
+    code {
+      background: rgba(220,38,38,0.1);
+      color: #ef4444;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      font-size: 0.83em;
+    }
+
+    .disclaimer-card {
+      background: rgba(220,38,38,0.05);
+      border: 1px solid rgba(220,38,38,0.2);
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.8rem;
+      color: #444;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    footer strong { color: #666; }
+
+    @media (max-width: 600px) {
+      .card, .disclaimer-card { padding: 22px 18px; }
+      header h1 { font-size: 1.65rem; }
+      .perm-table td:first-child { width: 110px; font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="20" x2="18" y2="10"/>
+      <line x1="12" y1="20" x2="12" y2="4"/>
+      <line x1="6" y1="20" x2="6" y2="14"/>
+    </svg>
+  </div>
+  <h1><span>Red</span>Ticker</h1>
+  <p>Your Financial Terminal — Right in the Toolbar</p>
+  <div class="badge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    Privacy Policy
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Overview -->
+  <div class="card">
+    <h2><span class="section-number">—</span>Overview</h2>
+    <div class="highlight-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      RedTicker does not handle, store, or access your funds. It is an informational tool only.
+    </div>
+    <p>RedTicker is a Chrome browser extension that displays real-time financial market data: forex rates, stock and ETF quotes, financial news, and a currency converter. The extension operates entirely locally on your device. No account, login, or API key is required.</p>
+  </div>
+
+  <!-- Data We Store -->
+  <div class="card">
+    <h2><span class="section-number">1</span>Data We Store</h2>
+    <div class="highlight-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      All data is stored locally on your device using <code>chrome.storage.local</code>. No data is sent to any server or third party.
+    </div>
+    <p>This includes:</p>
+    <ul>
+      <li>Your language and display preferences</li>
+      <li>Your list of favorite instruments (forex pairs and stock tickers)</li>
+      <li>Cached API responses (exchange rates, stock quotes, news headlines)</li>
+      <li>Accumulated exchange rate history for charts (up to 7 days)</li>
+      <li>Your active technical indicator settings</li>
+    </ul>
+  </div>
+
+  <!-- Data NOT Collected -->
+  <div class="card">
+    <h2><span class="section-number">2</span>Data We Do NOT Collect</h2>
+    <div class="danger-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      The extension contains no tracking code, no analytics SDKs, and no advertising.
+    </div>
+    <p>RedTicker does not collect, transmit, or store any personal information. We do not collect:</p>
+    <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px;">
+      <div class="no-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Names, email addresses, or contact information</div>
+      <div class="no-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Browsing history or website activity</div>
+      <div class="no-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Location data</div>
+      <div class="no-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Authentication credentials</div>
+      <div class="no-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Financial account information</div>
+      <div class="no-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cookies or tracking identifiers</div>
+      <div class="no-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Analytics or telemetry of any kind</div>
+    </div>
+  </div>
+
+  <!-- Network Requests -->
+  <div class="card">
+    <h2><span class="section-number">3</span>Network Requests</h2>
+    <p>The extension makes requests only to the following public APIs, solely to retrieve financial data:</p>
+    <div class="api-grid">
+      <div class="api-item">
+        <code>floatrates.com</code>
+        <span class="api-item-desc">Real-time forex rates for 21 currency pairs, updated every minute</span>
+      </div>
+      <div class="api-item">
+        <code>open.er-api.com</code>
+        <span class="api-item-desc">Currency conversion rates covering 160+ world currencies (ExchangeRate-API)</span>
+      </div>
+      <div class="api-item">
+        <code>news.google.com</code>
+        <span class="api-item-desc">Financial news RSS headlines across Business, Economy, and Technology categories</span>
+      </div>
+      <div class="api-item">
+        <code>stockprices.dev</code>
+        <span class="api-item-desc">US stock and ETF real-time quotes with gain/loss data</span>
+      </div>
+    </div>
+    <p style="margin-top:14px;">All requests use HTTPS. No personal data, identifiers, or tracking parameters are included in any request. No other domains are contacted.</p>
+  </div>
+
+  <!-- Permissions -->
+  <div class="card">
+    <h2><span class="section-number">4</span>Permissions</h2>
+    <p>RedTicker requests only two Chrome permissions:</p>
+    <table class="perm-table">
+      <tr>
+        <td>storage</td>
+        <td>Save your preferences, favorites, and cached data locally on your device. No external storage or sync is used.</td>
+      </tr>
+      <tr>
+        <td>alarms</td>
+        <td>Schedule periodic background data refreshes (exchange rates, stock quotes, news). No user data is transmitted.</td>
+      </tr>
+    </table>
+    <p style="margin-top:14px;">No additional permissions such as <code>tabs</code>, browsing history, cookies, or content script injection are used.</p>
+  </div>
+
+  <!-- Data Sharing -->
+  <div class="card">
+    <h2><span class="section-number">5</span>Data Sharing</h2>
+    <div class="highlight-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      RedTicker does not share any data with third parties.
+    </div>
+    <p>No information leaves your device except the outbound API requests described above, which contain no personal or identifying information. There are no partnerships, advertising networks, or data-sharing agreements.</p>
+  </div>
+
+  <!-- Data Retention -->
+  <div class="card">
+    <h2><span class="section-number">6</span>Data Retention</h2>
+    <ul>
+      <li>Cached API responses expire automatically based on their time-to-live values (30 seconds to 1 hour depending on data type)</li>
+      <li>Exchange rate history is retained for a maximum of 7 days and is automatically trimmed</li>
+      <li>All data can be cleared at any time from the Settings panel</li>
+      <li>Uninstalling the extension removes all stored data</li>
+    </ul>
+  </div>
+
+  <!-- Security -->
+  <div class="card">
+    <h2><span class="section-number">7</span>Security</h2>
+    <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px;">
+      <div class="yes-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Strict Content Security Policy — only scripts bundled with the extension may execute</div>
+      <div class="yes-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>No external scripts, <code>eval()</code>, or inline scripts are permitted</div>
+      <div class="yes-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>All API responses are validated before use</div>
+      <div class="yes-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>No content scripts — the extension does not interact with web page content</div>
+    </div>
+  </div>
+
+  <!-- Children's Privacy -->
+  <div class="card">
+    <h2><span class="section-number">8</span>Children's Privacy</h2>
+    <p>RedTicker does not collect personal information from any user, including children. The extension displays publicly available financial data and does not require or offer account registration.</p>
+  </div>
+
+  <!-- CWS Compliance -->
+  <div class="card">
+    <h2><span class="section-number">9</span>Chrome Web Store Compliance</h2>
+    <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px;">
+      <div class="yes-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Complies with all Chrome Web Store policies</div>
+      <div class="yes-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Uses only the minimum permissions required for its functionality</div>
+      <div class="yes-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Does not inject content scripts, modify web pages, or access browsing data</div>
+      <div class="yes-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>All code is bundled locally — no remote code execution</div>
+    </div>
+  </div>
+
+  <!-- Disclaimer -->
+  <div class="disclaimer-card">
+    <h2 style="color:#ef4444;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Disclaimer
+    </h2>
+    <p>RedTicker does not provide financial advice or investment counseling. All trading and investment decisions should be made at your own risk after careful consideration. Exchange rates and securities prices may be delayed or inaccurate due to external API limitations and volatile market conditions. This extension does not handle, store, or have access to your funds.</p>
+  </div>
+
+</div>
+
+<footer>
+  <strong>RedTicker — Your Financial Terminal Right in the Toolbar</strong><br>
+  Last updated: March 2026 &nbsp;·&nbsp; Zero data collection &nbsp;·&nbsp; 100% local &nbsp;·&nbsp; No account required
+</footer>
+
+</body>
+</html>
